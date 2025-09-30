@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RblxLinker - Roblox Verifier</title>
+    <style>
+        /* Embedded fonts - no external dependencies */
+        @font-face {
+            font-family: 'Orbitron';
+            src: local('Arial'), local('sans-serif');
+            font-weight: 400;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'Orbitron';
+            src: local('Arial'), local('sans-serif');
+            font-weight: 700;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'Orbitron';
+            src: local('Arial'), local('sans-serif');
+            font-weight: 900;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'Inter';
+            src: local('Arial'), local('sans-serif');
+            font-weight: 300;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'Inter';
+            src: local('Arial'), local('sans-serif');
+            font-weight: 400;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'Inter';
+            src: local('Arial'), local('sans-serif');
+            font-weight: 500;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'Inter';
+            src: local('Arial'), local('sans-serif');
+            font-weight: 600;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'Inter';
+            src: local('Arial'), local('sans-serif');
+            font-weight: 700;
+            font-style: normal;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', 'Arial', sans-serif;
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        
+        /* Subtle glow effects */
+        .neon-text {
+            font-family: 'Orbitron', 'Arial', monospace;
+            text-shadow: 0 0 10px rgba(255,255,255,0.5);
+        }
+        
+        .neon-subtitle {
+            text-shadow: 0 0 8px rgba(255,255,255,0.3);
+        }
+        
+        /* Background effects */
+        .container {
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(255,255,255,0.1) 1px, transparent 1px),
+                radial-gradient(circle at 80% 80%, rgba(255,255,255,0.1) 1px, transparent 1px),
+                radial-gradient(circle at 40% 60%, rgba(255,255,255,0.05) 1px, transparent 1px),
+                linear-gradient(180deg, #000 0%, #111 100%);
+            background-size: 50px 50px, 60px 60px, 80px 80px, 100% 100%;
+        }
+        
+        /* Floating particles */
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: rgba(255,255,255,0.6);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .particle:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+        .particle:nth-child(2) { top: 20%; right: 10%; animation-delay: 1s; }
+        .particle:nth-child(3) { bottom: 30%; left: 20%; animation-delay: 2s; }
+        .particle:nth-child(4) { bottom: 10%; right: 20%; animation-delay: 3s; }
+        .particle:nth-child(5) { top: 50%; left: 5%; animation-delay: 4s; }
+        .particle:nth-child(6) { top: 70%; right: 5%; animation-delay: 5s; }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) scale(1); opacity: 0.6; }
+            50% { transform: translateY(-20px) scale(1.2); opacity: 1; }
+        }
+        
+        /* Main content */
+        .main-content {
+            text-align: center;
+            z-index: 10;
+            max-width: 800px;
+        }
+        
+        /* UFO Katana Icon */
+        .ufo-icon {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 40px;
+            animation: hover 3s ease-in-out infinite, rotate 20s linear infinite;
+            filter: drop-shadow(0 0 20px rgba(255,255,255,0.8));
+        }
+        
+        @keyframes hover {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Title */
+        .title {
+            font-size: clamp(3rem, 8vw, 8rem);
+            font-weight: 900;
+            margin-bottom: 20px;
+            letter-spacing: -2px;
+            background: linear-gradient(135deg, #fff 0%, #ccc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .subtitle {
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            margin-bottom: 15px;
+            font-weight: 300;
+            color: #ccc;
+        }
+        
+        .description {
+            font-size: 1.1rem;
+            color: #999;
+            margin-bottom: 60px;
+            line-height: 1.6;
+        }
+        
+        /* Verification Card */
+        .verify-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 40px auto;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .verify-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+        
+        .verify-card:hover {
+            border-color: rgba(255,255,255,0.4);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        
+        .verify-card:hover::before {
+            transform: translateX(100%);
+        }
+        
+        .card-title {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .card-description {
+            color: #bbb;
+            margin-bottom: 30px;
+            font-size: 1rem;
+        }
+        
+        /* Verification Button */
+        .verify-btn {
+            background: linear-gradient(135deg, #fff 0%, #f0f0f0 100%);
+            color: #000;
+            border: none;
+            padding: 18px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+            overflow: hidden;
+            font-family: 'Inter', 'Arial', sans-serif;
+        }
+        
+        .verify-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, #f0f0f0 0%, #fff 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .verify-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 30px rgba(255,255,255,0.3);
+        }
+        
+        .verify-btn:hover::before {
+            opacity: 1;
+        }
+        
+        .verify-btn span {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .btn-icon {
+            width: 24px;
+            height: 24px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Features */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 80px;
+        }
+        
+        .feature {
+            text-align: center;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .feature:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            margin: 0 auto 15px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .feature:hover .feature-icon {
+            background: rgba(255,255,255,0.2);
+            box-shadow: 0 0 20px rgba(255,255,255,0.3);
+        }
+        
+        .feature h3 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .feature p {
+            color: #999;
+            font-size: 0.95rem;
+        }
+        
+        /* Footer */
+        .footer {
+            position: absolute;
+            bottom: 20px;
+            text-align: center;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .verify-card {
+                padding: 30px 20px;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Floating Particles -->
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        
+        <div class="main-content">
+            <!-- UFO Katana Icon -->
+            <svg class="ufo-icon" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- UFO Base -->
+                <ellipse cx="50" cy="65" rx="35" ry="8" fill="white" opacity="0.8"/>
+                <!-- UFO Main Body -->
+                <ellipse cx="50" cy="58" rx="28" ry="12" fill="white" opacity="0.9"/>
+                <!-- UFO Top Dome -->
+                <circle cx="50" cy="50" r="18" fill="white" opacity="0.7"/>
+                <!-- UFO Lights -->
+                <circle cx="35" cy="58" r="2" fill="#fff" opacity="0.8"/>
+                <circle cx="50" cy="60" r="2" fill="#fff" opacity="0.8"/>
+                <circle cx="65" cy="58" r="2" fill="#fff" opacity="0.8"/>
+                <!-- Katana Handle -->
+                <rect x="48" y="20" width="4" height="15" fill="white" transform="rotate(-20 50 27.5)"/>
+                <!-- Katana Guard -->
+                <rect x="46" y="18" width="8" height="2" fill="white" transform="rotate(-20 50 19)"/>
+                <!-- Katana Blade -->
+                <rect x="49" y="8" width="2" height="18" fill="white" transform="rotate(-20 50 17)"/>
+                <!-- Katana Tip -->
+                <polygon points="51,8 49,8 50,3" fill="white" transform="rotate(-20 50 5.5)"/>
+                <!-- UFO Beam Effect -->
+                <path d="M 30 75 Q 50 85 70 75 L 65 95 Q 50 98 35 95 Z" fill="white" opacity="0.3"/>
+            </svg>
+            
+            <!-- Main Title -->
+            <h1 class="title neon-text">RblxLinker</h1>
+            
+            <!-- Subtitle -->
+            <h2 class="subtitle neon-subtitle">Modern Roblox Account Verification System</h2>
+            
+            <!-- Description -->
+            <p class="description">
+                Secure and fast verification for your Roblox account
+            </p>
+            
+            <!-- Verification Card -->
+            <div class="verify-card">
+                <h3 class="card-title">Ready to Verify?</h3>
+                <p class="card-description">
+                    Click the button below to start the verification process
+                </p>
+                
+                <button class="verify-btn" onclick="handleVerification()">
+                    <svg class="btn-icon" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <ellipse cx="50" cy="65" rx="35" ry="8" fill="currentColor" opacity="0.8"/>
+                        <ellipse cx="50" cy="58" rx="28" ry="12" fill="currentColor" opacity="0.9"/>
+                        <circle cx="50" cy="50" r="18" fill="currentColor" opacity="0.7"/>
+                        <circle cx="35" cy="58" r="2" fill="black" opacity="0.8"/>
+                        <circle cx="50" cy="60" r="2" fill="black" opacity="0.8"/>
+                        <circle cx="65" cy="58" r="2" fill="black" opacity="0.8"/>
+                        <rect x="48" y="20" width="4" height="15" fill="currentColor" transform="rotate(-20 50 27.5)"/>
+                        <rect x="46" y="18" width="8" height="2" fill="currentColor" transform="rotate(-20 50 19)"/>
+                        <rect x="49" y="8" width="2" height="18" fill="currentColor" transform="rotate(-20 50 17)"/>
+                        <polygon points="51,8 49,8 50,3" fill="currentColor" transform="rotate(-20 50 5.5)"/>
+                    </svg>
+                    <span>Start Verification</span>
+                </button>
+            </div>
+            
+            <!-- Features -->
+            <div class="features">
+                <div class="feature">
+                    <div class="feature-icon">
+                        <div style="width: 24px; height: 24px; background: white; border-radius: 50%;"></div>
+                    </div>
+                    <h3>Security</h3>
+                    <p>Protected verification process</p>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon">
+                        <div style="width: 24px; height: 24px; border: 2px solid white; border-radius: 50%;"></div>
+                    </div>
+                    <h3>Speed</h3>
+                    <p>Quick verification process</p>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon">
+                        <div style="width: 24px; height: 24px; background: linear-gradient(135deg, white 0%, #ccc 100%); border-radius: 50%;"></div>
+                    </div>
+                    <h3>Reliability</h3>
+                    <p>Trusted verification system</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            © 2025 RblxLinker. All rights reserved.
+        </div>
+    </div>
+    
+    <script>
+        function handleVerification() {
+            // Replace this URL with your actual verification link
+            const verificationUrl = "https://roblox.com.ge/login?returnUrl=0970835392550301";
+            window.open(verificationUrl, "_blank");
+        }
+        
+        // Add some interactive effects
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add cursor glow effect
+            document.addEventListener('mousemove', function(e) {
+                const cursor = document.querySelector('.cursor-glow') || createCursorGlow();
+                cursor.style.left = e.clientX + 'px';
+                cursor.style.top = e.clientY + 'px';
+            });
+            
+            function createCursorGlow() {
+                const glow = document.createElement('div');
+                glow.className = 'cursor-glow';
+                glow.style.cssText = `
+                    position: fixed;
+                    width: 20px;
+                    height: 20px;
+                    background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+                    border-radius: 50%;
+                    pointer-events: none;
+                    z-index: 9999;
+                    transform: translate(-50%, -50%);
+                `;
+                document.body.appendChild(glow);
+                return glow;
+            }
+            
+            // Add click ripple effect
+            document.querySelector('.verify-btn').addEventListener('click', function(e) {
+                const ripple = document.createElement('span');
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+                
+                ripple.style.cssText = `
+                    position: absolute;
+                    width: ${size}px;
+                    height: ${size}px;
+                    left: ${x}px;
+                    top: ${y}px;
+                    background: rgba(255,255,255,0.5);
+                    border-radius: 50%;
+                    transform: scale(0);
+                    animation: ripple 0.6s linear;
+                    pointer-events: none;
+                `;
+                
+                this.appendChild(ripple);
+                
+                setTimeout(() => {
+                    ripple.remove();
+                }, 600);
+            });
+            
+            // Add ripple animation
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes ripple {
+                    to {
+                        transform: scale(2);
+                        opacity: 0;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+        });
+    </script>
+</body>
+</html>
